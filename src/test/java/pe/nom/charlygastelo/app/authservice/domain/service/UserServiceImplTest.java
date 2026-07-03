@@ -10,13 +10,15 @@ import pe.nom.charlygastelo.app.authservice.domain.port.UserRepositoryPort;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 
+import java.util.List;
+
 class UserServiceImplTest {
 
     private final UserRepositoryPort userRepository = mock(UserRepositoryPort.class);
 
     @Test
     void shouldFindUserByUsername() {
-        User user = new User("1", "charly", "hash", "USER");
+        User user = new User("1", "charly", "hash", List.of("USER"), "customerId");
 
         when(userRepository.findByUsername("charly")).thenReturn(Mono.just(user));
 
@@ -29,7 +31,7 @@ class UserServiceImplTest {
 
     @Test
     void shouldSaveUser() {
-        User user = new User(null, "charly", "hash", "USER");
+        User user = new User(null, "charly", "hash", List.of("USER"), "customerId");
         User savedUser = user.withId("1");
 
         when(userRepository.save(user)).thenReturn(Mono.just(savedUser));

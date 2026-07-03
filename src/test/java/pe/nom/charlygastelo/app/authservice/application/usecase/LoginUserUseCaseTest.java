@@ -15,6 +15,8 @@ import pe.nom.charlygastelo.app.authservice.adapter.in.rest.dto.request.LoginReq
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 
+import java.util.List;
+
 class LoginUserUseCaseTest {
 
     private final UserRepositoryPort userService = org.mockito.Mockito.mock(UserRepositoryPort.class);
@@ -24,17 +26,16 @@ class LoginUserUseCaseTest {
     @Test
     void shouldLoginSuccessfullyWhenCredentialsAreValid() {
         String passwordHash = BCrypt.hashpw("secret", BCrypt.gensalt());
-        User user = new User("1", "charly", passwordHash, "USER");
+        User user = new User("1", "charly", passwordHash, List.of("USER"),"customerId");
 
         when(userService.findByUsername("charly")).thenReturn(Mono.just(user));
         when(tokenService.generateAccessToken(user)).thenReturn("jwt-token");
 
-        LoginRequest request = new LoginRequest("charly", "secret");
 
-        StepVerifier.create(useCase.getTokenCredential(request))
+        StepVerifier.create(useCase.getTokenCredential("charly", "secret"))
                 .assertNext(response -> {
-                    assertThat(response.accessToken()).isEqualTo("jwt-token");
-                    assertThat(response.tokenType()).isEqualTo("Bearer");
+                    assertThat(response.token()).isEqualTo("jwt-token");
+                    assertThat(response.type()).isEqualTo("Bearer");
                     assertThat(response.expiresIn()).isEqualTo(tokenService.getExpirationTime());
                 })
                 .verifyComplete();
@@ -44,9 +45,8 @@ class LoginUserUseCaseTest {
     void shouldReturnNotFoundWhenUserDoesNotExist() {
         when(userService.findByUsername("charly")).thenReturn(Mono.empty());
 
-        LoginRequest request = new LoginRequest("charly", "secret");
 
-        StepVerifier.create(useCase.getTokenCredential(request))
+        StepVerifier.create(useCase.getTokenCredential("charly", "secret"))
                 .expectErrorSatisfies(error -> {
                     assertThat(error).isInstanceOf(AuthException.class);
 
@@ -60,13 +60,11 @@ class LoginUserUseCaseTest {
     @Test
     void shouldReturnUnauthorizedWhenPasswordIsInvalid() {
         String passwordHash = BCrypt.hashpw("valid-password", BCrypt.gensalt());
-        User user = new User("1", "charly", passwordHash, "USER");
+        User user = new User("1", "charly", passwordHash, List.of("USER"),"customerId");
 
         when(userService.findByUsername("charly")).thenReturn(Mono.just(user));
 
-        LoginRequest request = new LoginRequest("charly", "wrong-password");
-
-        StepVerifier.create(useCase.getTokenCredential(request))
+        StepVerifier.create(useCase.getTokenCredential("charly", "wrong-password"))
                 .expectErrorSatisfies(error -> {
                     assertThat(error).isInstanceOf(AuthException.class);
 

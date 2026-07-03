@@ -4,7 +4,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
+import pe.nom.charlygastelo.app.authservice.adapter.out.persistence.JwtTokenRepository;
 import pe.nom.charlygastelo.app.authservice.domain.model.User;
+
+import java.util.List;
 
 class JwtTokenServiceImplTest {
 
@@ -13,7 +16,7 @@ class JwtTokenServiceImplTest {
     @Test
     void shouldGenerateValidAccessToken() {
         JwtTokenRepository tokenService = new JwtTokenRepository(SECRET, 60_000);
-        User user = new User("1", "charly", "hash", "USER");
+        User user = new User("1", "charly", "hash", List.of("USER"),"customerId");
 
         String token = tokenService.generateAccessToken(user);
 
@@ -33,7 +36,7 @@ class JwtTokenServiceImplTest {
     @Test
     void shouldReturnFalseWhenTokenIsExpired() throws InterruptedException {
         JwtTokenRepository tokenService = new JwtTokenRepository(SECRET, 1);
-        User user = new User("1", "charly", "hash", "USER");
+        User user = new User("1", "charly", "hash", List.of("USER"),"customerId");
 
         String token = tokenService.generateAccessToken(user);
 

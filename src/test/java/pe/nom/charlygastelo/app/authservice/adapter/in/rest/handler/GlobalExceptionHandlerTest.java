@@ -6,9 +6,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
+import pe.nom.charlygastelo.app.authservice.adapter.in.rest.dto.response.ErrorResponse;
 import pe.nom.charlygastelo.app.authservice.domain.exception.AuthException;
-import pe.nom.charlygastelo.app.authservice.adapter.in.rest.handler.GlobalExceptionHandler.ErrorResponse;
-
 class GlobalExceptionHandlerTest {
 
     private final GlobalExceptionHandler handler = new GlobalExceptionHandler();

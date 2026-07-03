@@ -12,9 +12,10 @@ import pe.nom.charlygastelo.app.authservice.application.usecase.user.CreateUserU
 import pe.nom.charlygastelo.app.authservice.domain.exception.AuthException;
 import pe.nom.charlygastelo.app.authservice.domain.model.User;
 import pe.nom.charlygastelo.app.authservice.domain.port.UserRepositoryPort;
-import pe.nom.charlygastelo.app.authservice.domain.port.UserServicePort;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
+
+import java.util.List;
 
 class RegisterUserUseCaseTest {
 
@@ -30,11 +31,11 @@ class RegisterUserUseCaseTest {
                     return Mono.just(user.withId("user-id"));
                 });
 
-        StepVerifier.create(useCase.execute("charly", "secret"))
+        StepVerifier.create(useCase.execute("charly", "secret","customerId"))
                 .assertNext(user -> {
                     assertThat(user.id()).isEqualTo("user-id");
                     assertThat(user.username()).isEqualTo("charly");
-                    assertThat(user.role()).isEqualTo("USER");
+                    assertThat(user.role()).contains("USER");
                     assertThat(user.passwordHash()).isNotEqualTo("secret");
                     assertThat(user.passwordHash()).startsWith("$2");
                 })
@@ -46,16 +47,16 @@ class RegisterUserUseCaseTest {
         User savedUser = captor.getValue();
         assertThat(savedUser.id()).isNull();
         assertThat(savedUser.username()).isEqualTo("charly");
-        assertThat(savedUser.role()).isEqualTo("USER");
+        assertThat(savedUser.role()).contains("USER");
     }
 
     @Test
     void shouldReturnConflictWhenUsernameAlreadyExists() {
-        User existingUser = new User("1", "charly", "hash", "USER");
+        User existingUser = new User("1", "charly", "hash", List.of("USER"),"customerId");
 
         when(userService.findByUsername("charly")).thenReturn(Mono.just(existingUser));
 
-        StepVerifier.create(useCase.execute("charly", "secret"))
+        StepVerifier.create(useCase.execute("charly", "secret","customerId"))
                 .expectErrorSatisfies(error -> {
                     assertThat(error).isInstanceOf(AuthException.class);
 
