@@ -1,14 +1,17 @@
 package pe.nom.charlygastelo.app.authservice.domain.model;
 
 
+import java.util.List;
+
 public record User(
         String id,
         String username,
         String passwordHash,
-        String role
+        List<String> role,
+        String customerId
 ) {
 
     public User withId(String id) {
-        return new User(id, this.username, this.passwordHash, this.role);
+        return new User(id, this.username, this.passwordHash, this.role, this.customerId);
     }
 }

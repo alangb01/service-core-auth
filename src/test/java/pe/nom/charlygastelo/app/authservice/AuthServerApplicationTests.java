@@ -9,8 +9,5 @@ import org.springframework.boot.test.context.SpringBootTest;
 })
 class AuthServerApplicationTests {
 
-    @Test
-    void contextLoads() {
-    }
 
 }

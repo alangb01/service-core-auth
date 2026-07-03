@@ -2,30 +2,26 @@ package pe.nom.charlygastelo.app.authservice.application.usecase.authentication;
 
 
 import org.springframework.security.crypto.bcrypt.BCrypt;
-
 import lombok.RequiredArgsConstructor;
 import pe.nom.charlygastelo.app.authservice.domain.exception.AuthException;
+import pe.nom.charlygastelo.app.authservice.domain.model.TokenCredential;
 import pe.nom.charlygastelo.app.authservice.domain.model.User;
-import pe.nom.charlygastelo.app.authservice.domain.port.TokenServicePort;
+import pe.nom.charlygastelo.app.authservice.domain.port.JwtTokenRepositoryPort;
 import pe.nom.charlygastelo.app.authservice.domain.port.UserRepositoryPort;
-import pe.nom.charlygastelo.app.authservice.infrastructure.in.rest.dto.LoginRequest;
-import pe.nom.charlygastelo.app.authservice.infrastructure.in.rest.dto.LoginResponse;
 import reactor.core.publisher.Mono;
 
 @RequiredArgsConstructor
 public class AuthenticateUserUseCase {
 
     private final UserRepositoryPort userRepository;
-    private final TokenServicePort tokenService;
+    private final JwtTokenRepositoryPort tokenRepository;
 
-    public Mono<LoginResponse> execute(LoginRequest request) {
-        return userRepository.findByUsername(request.username())
+    public Mono<TokenCredential> getTokenCredential(String username, String password) {
+        return userRepository.findByUsername(username)
                 .switchIfEmpty(Mono.error(new AuthException("AUTH-404", "User not found")))
-                .flatMap(user -> validatePassword(user, request.password()))
-                .map(user -> {
-                    String token = tokenService.generateAccessToken(user);
-                    return new LoginResponse(token, "Bearer", tokenService.getExpirationTime());
-                });
+                .flatMap(user -> validatePassword(user, password))
+                .map(user -> new TokenCredential(tokenRepository.generateAccessToken(user), "Bearer",
+                        tokenRepository.getExpirationTime()));
     }
 
     private Mono<User> validatePassword(User user, String rawPassword) {

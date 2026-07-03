@@ -12,7 +12,7 @@ class JwtTokenServiceImplTest {
 
     @Test
     void shouldGenerateValidAccessToken() {
-        JwtTokenServiceImpl tokenService = new JwtTokenServiceImpl(SECRET, 60_000);
+        JwtTokenRepository tokenService = new JwtTokenRepository(SECRET, 60_000);
         User user = new User("1", "charly", "hash", "USER");
 
         String token = tokenService.generateAccessToken(user);
@@ -23,7 +23,7 @@ class JwtTokenServiceImplTest {
 
     @Test
     void shouldReturnFalseWhenTokenIsInvalid() {
-        JwtTokenServiceImpl tokenService = new JwtTokenServiceImpl(SECRET, 60_000);
+        JwtTokenRepository tokenService = new JwtTokenRepository(SECRET, 60_000);
 
         boolean valid = tokenService.isValid("invalid-token");
 
@@ -32,7 +32,7 @@ class JwtTokenServiceImplTest {
 
     @Test
     void shouldReturnFalseWhenTokenIsExpired() throws InterruptedException {
-        JwtTokenServiceImpl tokenService = new JwtTokenServiceImpl(SECRET, 1);
+        JwtTokenRepository tokenService = new JwtTokenRepository(SECRET, 1);
         User user = new User("1", "charly", "hash", "USER");
 
         String token = tokenService.generateAccessToken(user);
