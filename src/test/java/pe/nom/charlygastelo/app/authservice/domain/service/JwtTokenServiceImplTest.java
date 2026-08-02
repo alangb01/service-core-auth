@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-import pe.nom.charlygastelo.app.authservice.adapter.out.persistence.JwtTokenRepository;
+import pe.nom.charlygastelo.app.authservice.infrastructure.adapter.out.persistence.JwtTokenRepository;
 import pe.nom.charlygastelo.app.authservice.domain.model.User;
 
 import java.util.List;

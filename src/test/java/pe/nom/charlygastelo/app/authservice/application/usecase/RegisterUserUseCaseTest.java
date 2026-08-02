@@ -12,6 +12,7 @@ import pe.nom.charlygastelo.app.authservice.application.usecase.user.CreateUserU
 import pe.nom.charlygastelo.app.authservice.domain.exception.AuthException;
 import pe.nom.charlygastelo.app.authservice.domain.model.User;
 import pe.nom.charlygastelo.app.authservice.domain.port.UserRepositoryPort;
+import pe.nom.charlygastelo.app.authservice.infrastructure.adapter.out.persistence.document.UserDocument;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 
@@ -35,19 +36,18 @@ class RegisterUserUseCaseTest {
                 .assertNext(user -> {
                     assertThat(user.id()).isEqualTo("user-id");
                     assertThat(user.username()).isEqualTo("charly");
-                    assertThat(user.role()).contains("USER");
+                    assertThat(user.roles()).contains("USER");
                     assertThat(user.passwordHash()).isNotEqualTo("secret");
                     assertThat(user.passwordHash()).startsWith("$2");
                 })
                 .verifyComplete();
-
         ArgumentCaptor<User> captor = ArgumentCaptor.forClass(User.class);
         verify(userService).save(captor.capture());
 
         User savedUser = captor.getValue();
         assertThat(savedUser.id()).isNull();
         assertThat(savedUser.username()).isEqualTo("charly");
-        assertThat(savedUser.role()).contains("USER");
+        assertThat(savedUser.roles()).contains("USER");
     }
 
     @Test

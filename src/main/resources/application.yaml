@@ -4,3 +4,7 @@ spring:
 
   config:
     import: "configserver:http://localhost:8888"
+
+#logger:
+#    level:
+#        pe.nom.charlygastelo.app.authservice: DEBUG

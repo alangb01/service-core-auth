@@ -10,8 +10,6 @@ public record RefreshToken(
         boolean revoked     // Estado
 ) {
 
-    // --- Reglas de negocio ---
-
     public boolean isExpired() {
         return Instant.now().isAfter(expiresAt);
     }

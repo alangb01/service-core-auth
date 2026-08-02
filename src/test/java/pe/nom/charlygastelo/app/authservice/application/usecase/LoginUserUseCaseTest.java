@@ -11,7 +11,6 @@ import pe.nom.charlygastelo.app.authservice.domain.exception.AuthException;
 import pe.nom.charlygastelo.app.authservice.domain.model.User;
 import pe.nom.charlygastelo.app.authservice.domain.port.JwtTokenRepositoryPort;
 import pe.nom.charlygastelo.app.authservice.domain.port.UserRepositoryPort;
-import pe.nom.charlygastelo.app.authservice.adapter.in.rest.dto.request.LoginRequest;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 

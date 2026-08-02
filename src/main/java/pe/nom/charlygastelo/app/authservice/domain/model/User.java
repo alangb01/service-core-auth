@@ -7,11 +7,11 @@ public record User(
         String id,
         String username,
         String passwordHash,
-        List<String> role,
+        List<String> roles,
         String customerId
 ) {
 
     public User withId(String id) {
-        return new User(id, this.username, this.passwordHash, this.role, this.customerId);
+        return new User(id, this.username, this.passwordHash, this.roles, this.customerId);
     }
 }
