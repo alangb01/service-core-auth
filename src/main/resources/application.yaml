@@ -2,8 +2,9 @@ spring:
   application:
     name: service-core-auth
 
-  config:
-    import: "configserver:http://localhost:8888"
+#  config:
+#    import: "configserver:http://localhost:8888"
+# invalida el confir en profile docker, debe definirse en el profile final
 
 #logger:
 #    level:
