@@ -4,6 +4,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import pe.nom.charlygastelo.app.authservice.application.usecase.user.*;
 import pe.nom.charlygastelo.app.authservice.domain.model.User;
 import pe.nom.charlygastelo.app.authservice.infrastructure.adapter.in.rest.dto.request.UserCreateRequest;
@@ -14,9 +15,10 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @RestController
-@RequestMapping("/users")
+@RequestMapping("/api/users")
 @SecurityRequirement(name = "bearerAuth")
 @RequiredArgsConstructor
+@Slf4j
 public class UserController {
 
     private final CreateUserUseCase createUserUseCase;
@@ -47,7 +49,8 @@ public class UserController {
     }
 
     @GetMapping()
-    public Flux<UserResponse> get() {
+    public Flux<UserResponse> findAll() {
+
         return listUsersUseCase.findAll()
                 .map(mapper::toResponse);
     }

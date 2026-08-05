@@ -1,8 +1,9 @@
 package pe.nom.charlygastelo.app.authservice.domain.port;
 
+import pe.nom.charlygastelo.app.authservice.domain.model.TokenData;
 import pe.nom.charlygastelo.app.authservice.domain.model.User;
 
-public interface JwtTokenRepositoryPort {
+public interface TokenRepositoryPort {
 
     String generateAccessToken(User user);
 
@@ -10,6 +11,6 @@ public interface JwtTokenRepositoryPort {
 
     long getExpirationTime();
 
-
+    TokenData readToken(String token);
 
 }
