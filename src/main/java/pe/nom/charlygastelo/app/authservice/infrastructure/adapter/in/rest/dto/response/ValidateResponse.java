@@ -1,4 +1,4 @@
-package pe.nom.charlygastelo.app.authservice.domain.model;
+package pe.nom.charlygastelo.app.authservice.infrastructure.adapter.in.rest.dto.response;
 
 import java.util.List;
 

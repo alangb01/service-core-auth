@@ -13,10 +13,10 @@ import pe.nom.charlygastelo.app.authservice.application.usecase.authentication.G
 import pe.nom.charlygastelo.app.authservice.application.usecase.user.CreateUserUseCase;
 import pe.nom.charlygastelo.app.authservice.infrastructure.adapter.in.rest.dto.request.LoginRequest;
 import pe.nom.charlygastelo.app.authservice.infrastructure.adapter.in.rest.dto.request.UserCreateRequest;
-import pe.nom.charlygastelo.app.authservice.domain.model.ValidateRequest;
+import pe.nom.charlygastelo.app.authservice.infrastructure.adapter.in.rest.dto.request.ValidateRequest;
 import pe.nom.charlygastelo.app.authservice.infrastructure.adapter.in.rest.dto.response.TokenResponse;
 import pe.nom.charlygastelo.app.authservice.infrastructure.adapter.in.rest.dto.response.UserResponse;
-import pe.nom.charlygastelo.app.authservice.domain.model.ValidateResponse;
+import pe.nom.charlygastelo.app.authservice.infrastructure.adapter.in.rest.dto.response.ValidateResponse;
 import reactor.core.publisher.Mono;
 
 @RestController
