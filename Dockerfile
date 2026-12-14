@@ -29,8 +29,10 @@ WORKDIR /opt/app
 COPY --from=build /app/target/auth-service-*.jar app.jar
 
 # Variable de entorno para pasar flags extra a la JVM (ej: GC, heap, logs)
-ENV JAVA_OPTS=""
+ENV JAVA_OPTS="-javaagent:/opt/opentelemetry-javaagent.jar"
 
+RUN wget -O /opt/opentelemetry-javaagent.jar \
+    https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/latest/download/opentelemetry-javaagent.jar
 # Expone el puerto 8085 (se puede mapear desde docker-compose con SERVER_PORT)
 #EXPOSE 8085
 
