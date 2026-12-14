@@ -13,4 +13,5 @@ public interface TokenRepositoryPort {
 
     TokenData readToken(String token);
 
+    String generateInternalToken(String serviceName);
 }

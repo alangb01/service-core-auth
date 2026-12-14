@@ -37,7 +37,7 @@ public class AuthenticateUserUseCase {
 
         log.debug("[AUTH-SERVICE] Validating token {}", token);
         if (!tokenRepository.isValid(token)) {
-            return Mono.error(new Exception("Invalid token"));
+            return Mono.error(new AuthException("AUTH-401", "Invalid token"));
         }
 
         TokenData data = tokenRepository.readToken(token);

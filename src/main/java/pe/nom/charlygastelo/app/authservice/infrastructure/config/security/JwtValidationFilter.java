@@ -6,7 +6,6 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.ReactiveSecurityContextHolder;
 import org.springframework.security.core.context.SecurityContextImpl;
-import org.springframework.stereotype.Component;
 import org.springframework.util.AntPathMatcher;
 import org.springframework.web.server.ServerWebExchange;
 import org.springframework.web.server.WebFilter;
@@ -19,7 +18,7 @@ import reactor.core.publisher.Mono;
 
 @Slf4j
 @RequiredArgsConstructor
-@Component("jwtValidationFilter")
+//@Component("jwtValidationFilter")
 public class JwtValidationFilter implements WebFilter {
 
     private final AntPathMatcher matcher = new AntPathMatcher();
@@ -30,7 +29,7 @@ public class JwtValidationFilter implements WebFilter {
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {
         String path = exchange.getRequest().getPath().toString();
-        log.info("path requested {}", path);
+        log.debug("path requested {}", path);
 
         if (isPublicPath(path)) {
             return chain.filter(exchange);
@@ -41,13 +40,13 @@ public class JwtValidationFilter implements WebFilter {
                 .getFirst(HttpHeaders.AUTHORIZATION);
 
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-            log.info("No bearer");
+            log.debug("No bearer");
             return unauthorized(exchange);
         }
 
         String token = authHeader.substring(7);
 
-        log.info("bearer {}", token);
+        log.debug("bearer {}", token);
         return authClient.validate(token)
                 .flatMap(response -> {
 
@@ -81,7 +80,7 @@ public class JwtValidationFilter implements WebFilter {
 
         for (String pattern : securityPermitPathsProperties.getPermitPaths()) {
             if (matcher.match(pattern, path)) {
-                log.info("public path found {} ", path );
+                log.debug("public path found {} ", path );
                 return true;
             }
         }

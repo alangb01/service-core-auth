@@ -1,6 +1,8 @@
 package pe.nom.charlygastelo.app.authservice.infrastructure.adapter.out.persistence.repository;
 
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.Date;
 import java.util.List;
 import javax.crypto.SecretKey;
@@ -91,5 +93,20 @@ public class JwtTokenAdapter implements TokenRepositoryPort {
         }
     }
 
+    @Override
+    public String generateInternalToken(String serviceName) {
+        Instant now = Instant.now();
+        SecretKey key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
 
+        return Jwts.builder()
+                .issuer("auth-service")
+                .audience().add("internal").and()
+                .claim("role", "INTERNAL_SERVICE")
+                .claim("service", serviceName)
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(now.plus(Duration.ofMinutes(30))))
+                .signWith(key, Jwts.SIG.HS256)
+                .compact();
+
+    }
 }
